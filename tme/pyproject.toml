@@ -1,6 +1,6 @@
 [project]
 name = "tme"
-version = "01.0"
+version = "1.0"
 description = "Simple module to allow function re-use across Nutanix v4 SDK code samples"
 readme = "README.md"
 authors = [
@@ -8,6 +8,8 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = [
+    "ntnx-prism-py-client>=4.1.1",
+    "rich>=14.0.0",
     "urllib3>=1.26.20",
 ]
 

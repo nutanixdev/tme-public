@@ -17,8 +17,6 @@ import ntnx_prism_py_client
 from ntnx_prism_py_client import ApiClient as PrismClient
 from ntnx_prism_py_client import Configuration as PrismConfiguration
 
-from termcolor import colored,cprint
-
 @dataclass
 class Config:
     """
