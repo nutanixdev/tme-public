@@ -1,6 +1,6 @@
 [project]
 name = "tme"
-version = "1.0"
+version = "1.0.1"
 description = "Simple module to allow function re-use across Nutanix v4 SDK code samples"
 readme = "README.md"
 authors = [

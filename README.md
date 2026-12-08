@@ -26,7 +26,7 @@ The module is installed directly from this repository with `uv`, pinned to a rel
 From your project directory, run:
 
 ```
-uv add "tme @ git+https://github.com/nutanixdev/tme-public#subdirectory=tme" --tag v1.0
+uv add "tme @ git+https://github.com/nutanixdev/tme-public#subdirectory=tme" --tag v1.0.1
 ```
 
 This adds `tme` to your project's dependencies, records the source in `pyproject.toml` and installs the module:
@@ -38,7 +38,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-tme = { git = "https://github.com/nutanixdev/tme-public", subdirectory = "tme", tag = "v1.0" }
+tme = { git = "https://github.com/nutanixdev/tme-public", subdirectory = "tme", tag = "v1.0.1" }
 ```
 
 You can also add these two entries to `pyproject.toml` manually, then run `uv sync` to install the module.
