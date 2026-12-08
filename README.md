@@ -1,6 +1,8 @@
 # TME Python Module
 
-A small Python module that provides functions shared across the Nutanix v4 Python SDK code samples, so each sample does not have to repeat them.
+A small Python module that provides functions shared across the Nutanix v4 Python SDK code samples
+
+Avoids the need to distribute a dedicated module with the code sample collection.
 
 ## What It Provides
 
@@ -10,7 +12,6 @@ A small Python module that provides functions shared across the Nutanix v4 Pytho
   - `get_task(ext_id)`: gets the details of a Prism Central task.
   - `monitor_task(...)`: polls a Prism Central task and shows its progress until it finishes, then returns the elapsed time.
 - `tme.utils.Config`: dataclass holding the Prism Central IP address or FQDN, username and password.
-- `tme.apiclient.ApiClient`: creates a configured API client for any Nutanix v4 SDK namespace, e.g. `ntnx_vmm_py_client`.
 
 ## Requirements
 
@@ -20,7 +21,7 @@ A small Python module that provides functions shared across the Nutanix v4 Pytho
 
 ## Installation
 
-The module is installed directly from this repository with `uv`, pinned to a release tag. It is not published to PyPI.
+The module is installed directly from this repository with `uv`, pinned to a release tag.
 
 From your project directory, run:
 
@@ -44,6 +45,8 @@ You can also add these two entries to `pyproject.toml` manually, then run `uv sy
 
 Note: `tme` installs its own dependencies (`ntnx-prism-py-client`, `rich` and `urllib3`), so your project only needs to list the packages it imports directly.
 
+## Updating
+
 To move a project to a newer release, change the tag, e.g. `tag = "v1.1"`, then run `uv sync`. Projects that are not updated stay on their current release.
 
 ## Usage
@@ -52,13 +55,19 @@ To move a project to a newer release, change the tag, e.g. `tag = "v1.1"`, then 
 import ntnx_vmm_py_client
 
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 utils = Utils()
 script_config = utils.get_environment()
 
-vmm_client = ApiClient(config=script_config, sdk_module="ntnx_vmm_py_client")
-vmm_instance = ntnx_vmm_py_client.api.VmApi(api_client=vmm_client.api_client)
+vmm_config = ntnx_vmm_py_client.Configuration()
+vmm_config.host = script_config.pc_ip
+vmm_config.port = "9440"
+vmm_config.username = script_config.pc_username
+vmm_config.password = script_config.pc_password
+vmm_config.verify_ssl = False
+
+vmm_client = ntnx_vmm_py_client.ApiClient(configuration=vmm_config)
+vmm_instance = ntnx_vmm_py_client.api.VmApi(api_client=vmm_client)
 ```
 
 Run the script with your Prism Central details; it will prompt for your password:
