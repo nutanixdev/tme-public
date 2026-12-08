@@ -47,7 +47,7 @@ Note: `tme` installs its own dependencies (`ntnx-prism-py-client`, `rich` and `u
 
 ## Updating
 
-To move a project to a newer release, change the tag, e.g. `tag = "v1.1"`, then run `uv sync`. Projects that are not updated stay on their current release.
+To move a project to a newer release, change the tag, e.g. `tag = "v1.0.1"`, then run `uv sync`. Projects that are not updated stay on their current release.
 
 ## Usage
 
